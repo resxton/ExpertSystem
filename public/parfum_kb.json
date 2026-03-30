@@ -1,0 +1,833 @@
+{
+  "id": "kb-parfum-2024",
+  "name": "Выбор парфюма",
+  "description": "Подбирает парфюмерное семейство и рекомендации по брендам на основе предпочтений, повода и личности.",
+  "version": "1.0.0",
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "updatedAt": "2024-01-01T00:00:00.000Z",
+
+  "facts": [
+    { "id": "f01", "name": "likesFloral",      "displayName": "Нравятся цветочные ноты",         "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f02", "name": "likesWoody",       "displayName": "Нравятся древесные ноты",         "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f03", "name": "likesOriental",    "displayName": "Нравятся восточные/пряные ноты",  "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f04", "name": "likesFresh",       "displayName": "Нравятся свежие ноты",            "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f05", "name": "likesSweet",       "displayName": "Нравятся сладкие ноты",           "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f06", "name": "likesCitrus",      "displayName": "Нравятся цитрусовые ноты",        "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f07", "name": "likesAquatic",     "displayName": "Нравятся водные/морские ноты",    "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f08", "name": "likesSpicy",       "displayName": "Нравятся пряные/специи",          "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f09", "name": "likesGreen",       "displayName": "Нравятся зелёные/травяные ноты",  "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f10", "name": "likesAnimalNotes", "displayName": "Нравятся кожаные/мускусные ноты", "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f11", "name": "season",           "displayName": "Сезон носки",                     "type": "string", "possibleValues": ["spring","summer","autumn","winter"], "isInput": true, "isGoal": false },
+    { "id": "f12", "name": "occasion",         "displayName": "Повод",                           "type": "string", "possibleValues": ["daily","office","evening","sport","romantic"], "isInput": true, "isGoal": false },
+    { "id": "f13", "name": "gender",           "displayName": "Гендерное направление",            "type": "string", "possibleValues": ["masculine","feminine","unisex"], "isInput": true, "isGoal": false },
+    { "id": "f14", "name": "intensity",        "displayName": "Предпочтительная интенсивность",  "type": "string", "possibleValues": ["light","moderate","strong"], "isInput": true, "isGoal": false },
+    { "id": "f15", "name": "longevityMatters", "displayName": "Важна ли долгая стойкость",       "type": "string", "possibleValues": ["yes","no"], "isInput": true,  "isGoal": false },
+    { "id": "f16", "name": "ageGroup",         "displayName": "Возрастная группа",               "type": "string", "possibleValues": ["young","middle","mature"], "isInput": true, "isGoal": false },
+    { "id": "f17", "name": "budget",           "displayName": "Бюджет",                          "type": "string", "possibleValues": ["low","medium","high","luxury"], "isInput": true, "isGoal": false },
+    { "id": "f18", "name": "personality",      "displayName": "Тип личности",                   "type": "string", "possibleValues": ["classic","modern","adventurous","romantic","minimalist"], "isInput": true, "isGoal": false },
+
+    { "id": "f20", "name": "floralProfile",         "displayName": "Цветочный профиль",              "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f21", "name": "woodyProfile",          "displayName": "Древесный профиль",              "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f22", "name": "orientalProfile",       "displayName": "Восточный профиль",              "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f23", "name": "freshProfile",          "displayName": "Свежий профиль",                 "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f24", "name": "sweetProfile",          "displayName": "Сладкий профиль",                "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f25", "name": "feminineProfile",       "displayName": "Женственный профиль",            "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f26", "name": "masculineProfile",      "displayName": "Мужской профиль",                "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f27", "name": "unisexProfile",         "displayName": "Унисекс профиль",                "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f28", "name": "summerProfile",         "displayName": "Летний/лёгкий профиль",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f29", "name": "winterProfile",         "displayName": "Зимний/насыщенный профиль",      "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f30", "name": "lightIntensityProfile", "displayName": "Лёгкая интенсивность",           "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f31", "name": "strongIntensityProfile","displayName": "Сильная интенсивность",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f32", "name": "modernProfile",         "displayName": "Современный стиль",              "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f33", "name": "classicProfile",        "displayName": "Классический стиль",             "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f34", "name": "adventurousProfile",    "displayName": "Авантюрный стиль",               "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f35", "name": "romanticProfile",       "displayName": "Романтический стиль",            "type": "string", "isInput": false, "isGoal": false },
+
+    { "id": "f40", "name": "floralOrientalMatch",      "displayName": "Цветочно-восточное сочетание",        "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f41", "name": "floralFreshMatch",         "displayName": "Цветочно-свежее сочетание",           "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f42", "name": "woodyFreshMatch",          "displayName": "Древесно-свежее сочетание",           "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f43", "name": "woodyOrientalMatch",       "displayName": "Древесно-восточное сочетание",        "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f44", "name": "sweetOrientalMatch",       "displayName": "Сладко-восточное сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f45", "name": "aquaticFreshMatch",        "displayName": "Акватически-свежее сочетание",        "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f46", "name": "leatherWoodyMatch",        "displayName": "Кожано-древесное сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f47", "name": "chypreMatch",              "displayName": "Шипровое сочетание",                  "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f48", "name": "greenFreshMatch",          "displayName": "Зелёно-свежее сочетание",             "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f49", "name": "sweetFloralMatch",         "displayName": "Сладко-цветочное сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f50", "name": "citrusFreshMatch",         "displayName": "Цитрусово-свежее сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f51", "name": "summerFreshMatch",         "displayName": "Летне-свежее сочетание",              "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f52", "name": "winterOrientalMatch",      "displayName": "Зимне-восточное сочетание",           "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f53", "name": "feminineFloralMatch",      "displayName": "Женско-цветочное сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f54", "name": "masculineWoodyMatch",      "displayName": "Мужско-древесное сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f55", "name": "modernFreshMatch",         "displayName": "Современно-свежее сочетание",         "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f56", "name": "classicFloralMatch",       "displayName": "Классически-цветочное сочетание",     "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f57", "name": "adventurousOrientalMatch", "displayName": "Авантюрно-восточное сочетание",       "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f58", "name": "gourmandFeminineMatch",    "displayName": "Гурманно-женское сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f59", "name": "masculineFreshWoodyMatch", "displayName": "Мужское свежедревесное сочетание",    "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f60", "name": "richFloralOrientalMatch",  "displayName": "Насыщенное цветочно-восточное",       "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f61", "name": "summerMasculineFreshMatch","displayName": "Летнее мужское свежее сочетание",     "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f62", "name": "winterSweetMatch",         "displayName": "Зимне-сладкое сочетание",             "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f63", "name": "luxuryClassicMatch",       "displayName": "Люксово-классическое сочетание",      "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f64", "name": "nicheAdventurousMatch",    "displayName": "Нишево-авантюрное сочетание",         "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f65", "name": "longLastingOrientalMatch", "displayName": "Стойкое восточное сочетание",         "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f66", "name": "delicateFreshMatch",       "displayName": "Деликатно-свежее сочетание",          "type": "string", "isInput": false, "isGoal": false },
+    { "id": "f67", "name": "boldWoodyMatch",           "displayName": "Мощное древесное сочетание",          "type": "string", "isInput": false, "isGoal": false },
+
+    { "id": "f99", "name": "recommendation", "displayName": "Рекомендация", "type": "string", "isInput": false, "isGoal": true }
+  ],
+
+  "questions": [
+    { "id": "q01", "order": 1,  "factName": "gender",           "type": "choice",  "text": "Для кого выбираем аромат?", "choices": [{"label":"Для женщины","value":"feminine"},{"label":"Для мужчины","value":"masculine"},{"label":"Унисекс / не важно","value":"unisex"}] },
+    { "id": "q02", "order": 2,  "factName": "occasion",         "type": "choice",  "text": "Для какого случая в первую очередь?", "choices": [{"label":"Каждый день","value":"daily"},{"label":"Офис","value":"office"},{"label":"Вечер / выход в свет","value":"evening"},{"label":"Спорт / активность","value":"sport"},{"label":"Романтика","value":"romantic"}] },
+    { "id": "q03", "order": 3,  "factName": "season",           "type": "choice",  "text": "В какой сезон планируете носить?", "choices": [{"label":"Весна","value":"spring"},{"label":"Лето","value":"summer"},{"label":"Осень","value":"autumn"},{"label":"Зима","value":"winter"}] },
+    { "id": "q04", "order": 4,  "factName": "intensity",        "type": "choice",  "text": "Предпочитаемая интенсивность аромата?", "choices": [{"label":"Лёгкий, почти невидимый","value":"light"},{"label":"Умеренный","value":"moderate"},{"label":"Насыщенный, заметный","value":"strong"}] },
+    { "id": "q05", "order": 5,  "factName": "likesFloral",      "type": "boolean", "text": "Нравятся ли вам цветочные ноты — роза, жасмин, пион, ландыш?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q06", "order": 6,  "factName": "likesFresh",       "type": "boolean", "text": "Нравятся ли свежие ароматы — чистые, лёгкие, воздушные?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q07", "order": 7,  "factName": "likesOriental",    "type": "boolean", "text": "Нравятся ли восточные ноты — ваниль, амбра, ладан, уд?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q08", "order": 8,  "factName": "likesWoody",       "type": "boolean", "text": "Нравятся ли древесные ноты — сандал, кедр, пачули, ветивер?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q09", "order": 9,  "factName": "likesSweet",       "type": "boolean", "text": "Нравятся ли сладкие ноты — карамель, шоколад, ваниль, мёд?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q10", "order": 10, "factName": "likesCitrus",      "type": "boolean", "text": "Нравятся ли цитрусовые ноты — бергамот, лимон, грейпфрут, апельсин?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q11", "order": 11, "factName": "likesAquatic",     "type": "boolean", "text": "Нравятся ли морские/водные ноты — океан, дождь, водоросли?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q12", "order": 12, "factName": "likesSpicy",       "type": "boolean", "text": "Нравятся ли пряные ноты — перец, кардамон, корица, гвоздика?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q13", "order": 13, "factName": "likesGreen",       "type": "boolean", "text": "Нравятся ли зелёные ноты — трава, листья, ирис, фиалковый лист?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q14", "order": 14, "factName": "likesAnimalNotes", "type": "boolean", "text": "Нравятся ли кожаные / мускусные / смолистые ноты?", "choices": [{"label":"Да","value":"yes"},{"label":"Нет","value":"no"}] },
+    { "id": "q15", "order": 15, "factName": "longevityMatters", "type": "boolean", "text": "Важна ли вам высокая стойкость (8+ часов)?", "choices": [{"label":"Да, очень важно","value":"yes"},{"label":"Не принципиально","value":"no"}] },
+    { "id": "q16", "order": 16, "factName": "ageGroup",         "type": "choice",  "text": "Возрастная группа носителя?", "choices": [{"label":"До 25 лет","value":"young"},{"label":"25–45 лет","value":"middle"},{"label":"45+","value":"mature"}] },
+    { "id": "q17", "order": 17, "factName": "budget",           "type": "choice",  "text": "Бюджет на парфюм?", "choices": [{"label":"До 2 000 ₽","value":"low"},{"label":"2 000–5 000 ₽","value":"medium"},{"label":"5 000–15 000 ₽","value":"high"},{"label":"Без ограничений / нишевый","value":"luxury"}] },
+    { "id": "q18", "order": 18, "factName": "personality",      "type": "choice",  "text": "Как бы вы описали стиль носителя?", "choices": [{"label":"Классический, элегантный","value":"classic"},{"label":"Современный, трендовый","value":"modern"},{"label":"Авантюрный, нестандартный","value":"adventurous"},{"label":"Романтичный, чувственный","value":"romantic"},{"label":"Минималистичный, сдержанный","value":"minimalist"}] }
+  ],
+
+  "rules": [
+    {
+      "id": "r001", "name": "Цветочный профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesFloral","operator":"eq","value":"yes"}],
+      "action": {"factName":"floralProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r002", "name": "Древесный профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesWoody","operator":"eq","value":"yes"}],
+      "action": {"factName":"woodyProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r003", "name": "Восточный профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesOriental","operator":"eq","value":"yes"}],
+      "action": {"factName":"orientalProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r004", "name": "Свежий профиль — свежие ноты", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesFresh","operator":"eq","value":"yes"}],
+      "action": {"factName":"freshProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r005", "name": "Свежий профиль — цитрус", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesCitrus","operator":"eq","value":"yes"}],
+      "action": {"factName":"freshProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r006", "name": "Свежий профиль — акватика", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesAquatic","operator":"eq","value":"yes"}],
+      "action": {"factName":"freshProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r007", "name": "Свежий профиль — зелень", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesGreen","operator":"eq","value":"yes"}],
+      "action": {"factName":"freshProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r008", "name": "Сладкий профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"likesSweet","operator":"eq","value":"yes"}],
+      "action": {"factName":"sweetProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r009", "name": "Восточный профиль — пряности + восток", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"likesSpicy","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"likesOriental","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"orientalProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r010", "name": "Женственный профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"gender","operator":"eq","value":"feminine"}],
+      "action": {"factName":"feminineProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r011", "name": "Мужской профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"gender","operator":"eq","value":"masculine"}],
+      "action": {"factName":"masculineProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r012", "name": "Унисекс профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"gender","operator":"eq","value":"unisex"}],
+      "action": {"factName":"unisexProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r013", "name": "Романтический профиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"personality","operator":"eq","value":"romantic"}],
+      "action": {"factName":"romanticProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r014", "name": "Летний профиль — сезон лето", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"season","operator":"eq","value":"summer"}],
+      "action": {"factName":"summerProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r015", "name": "Летний профиль — спорт", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"occasion","operator":"eq","value":"sport"}],
+      "action": {"factName":"summerProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r016", "name": "Зимний профиль — сезон зима", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"season","operator":"eq","value":"winter"}],
+      "action": {"factName":"winterProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r017", "name": "Зимний профиль — вечер", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"occasion","operator":"eq","value":"evening"}],
+      "action": {"factName":"winterProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r018", "name": "Лёгкая интенсивность", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"intensity","operator":"eq","value":"light"}],
+      "action": {"factName":"lightIntensityProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r019", "name": "Сильная интенсивность", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"intensity","operator":"eq","value":"strong"}],
+      "action": {"factName":"strongIntensityProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r020", "name": "Современный стиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"personality","operator":"eq","value":"modern"}],
+      "action": {"factName":"modernProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r021", "name": "Классический стиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"personality","operator":"eq","value":"classic"}],
+      "action": {"factName":"classicProfile","value":"yes"}, "tags": ["tier1"]
+    },
+    {
+      "id": "r022", "name": "Авантюрный стиль", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"personality","operator":"eq","value":"adventurous"}],
+      "action": {"factName":"adventurousProfile","value":"yes"}, "tags": ["tier1"]
+    },
+
+    {
+      "id": "r023", "name": "Сочетание: цветочное + восточное", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"floralProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"floralOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r024", "name": "Сочетание: цветочное + свежее", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"floralProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"floralFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r025", "name": "Сочетание: древесное + свежее", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"woodyProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"woodyFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r026", "name": "Сочетание: древесное + восточное", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"woodyProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"woodyOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r027", "name": "Сочетание: сладкое + восточное", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"sweetProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"sweetOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r028", "name": "Сочетание: акватика + свежее", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"freshProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"likesAquatic","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"aquaticFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r029", "name": "Сочетание: кожа + дерево", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"woodyProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"likesAnimalNotes","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"leatherWoodyMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r030", "name": "Шипровое сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"floralProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"woodyProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"chypreMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r031", "name": "Сочетание: зелень + свежее", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"likesGreen","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"greenFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r032", "name": "Сочетание: сладкое + цветочное", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"sweetProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"floralProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"sweetFloralMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r033", "name": "Сочетание: цитрус + свежее", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"likesCitrus","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"citrusFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r034", "name": "Летнее + свежее сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"summerProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"summerFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r035", "name": "Зимнее + восточное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"winterProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"winterOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r036", "name": "Женское + цветочное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"feminineProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"floralProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"feminineFloralMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r037", "name": "Мужское + древесное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"woodyProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"masculineWoodyMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r038", "name": "Современное + свежее сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"modernProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"modernFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r039", "name": "Классическое + цветочное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"classicProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"floralProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"classicFloralMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r040", "name": "Авантюрное + восточное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"adventurousProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"adventurousOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r041", "name": "Гурманное женское сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"sweetOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"gourmandFeminineMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r042", "name": "Мужское свежедревесное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"woodyFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"masculineFreshWoodyMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r043", "name": "Насыщенное цветочно-восточное", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"floralOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"strongIntensityProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"richFloralOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r044", "name": "Летнее мужское свежее", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"summerFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"summerMasculineFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r045", "name": "Зимне-сладкое сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"winterProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"sweetProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"winterSweetMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r046", "name": "Люксово-классическое сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"budget","operator":"eq","value":"luxury"},
+        {"id":"c2","factName":"classicProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"luxuryClassicMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r047", "name": "Нишево-авантюрное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"budget","operator":"eq","value":"luxury"},
+        {"id":"c2","factName":"adventurousProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"nicheAdventurousMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r048", "name": "Стойкое восточное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"longevityMatters","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"longLastingOrientalMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r049", "name": "Деликатно-свежее сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"lightIntensityProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"delicateFreshMatch","value":"yes"}, "tags": ["tier2"]
+    },
+    {
+      "id": "r050", "name": "Мощное древесное сочетание", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"strongIntensityProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"woodyProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"boldWoodyMatch","value":"yes"}, "tags": ["tier2"]
+    },
+
+    {
+      "id": "r051", "name": "→ Насыщенные цветочно-восточные женские", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"richFloralOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Насыщенные цветочно-восточные: Lancôme La Nuit Trésor, YSL Black Opium, Tom Ford Black Orchid"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r052", "name": "→ Нишевые древесные авантюрные", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"nicheAdventurousMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"woodyProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Нишевые древесные: Le Labo Santal 33, Maison Margiela Replica Jazz Club, Byredo Bal d'Afrique"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r053", "name": "→ Нишевые восточные авантюрные", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"nicheAdventurousMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Нишевые восточные: Tom Ford Oud Wood, Amouage Interlude, Maison Francis Kurkdjian Baccarat Rouge 540"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r054", "name": "→ Классика люкс женская", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"luxuryClassicMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Люксовая классика для женщин: Chanel N°5, Guerlain Shalimar, Dior J'adore Absolu"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r055", "name": "→ Классика люкс мужская", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"luxuryClassicMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Люксовая классика для мужчин: Chanel Pour Monsieur, Guerlain Habit Rouge, Hermès Terre d'Hermès Parfum"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r056", "name": "→ Гурманные молодёжные женские", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"gourmandFeminineMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"ageGroup","operator":"eq","value":"young"}
+      ],
+      "action": {"factName":"recommendation","value":"Молодёжные гурманные ароматы: Viktor&Rolf Flowerbomb, Prada Candy, Lanvin Jeanne"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r057", "name": "→ Зрелые гурманные восточные женские", "priority": 100, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"gourmandFeminineMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"ageGroup","operator":"eq","value":"mature"}
+      ],
+      "action": {"factName":"recommendation","value":"Зрелые гурманные восточные: YSL Opium, Guerlain Shalimar, Thierry Mugler Angel"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r058", "name": "→ Офисные свежедревесные мужские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineFreshWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"office"}
+      ],
+      "action": {"factName":"recommendation","value":"Офисные свежедревесные мужские: Bleu de Chanel EDT, Dior Sauvage EDT, Hugo Boss The Scent"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r059", "name": "→ Вечерние древесные мужские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineFreshWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"evening"}
+      ],
+      "action": {"factName":"recommendation","value":"Вечерние древесные мужские: Dior Fahrenheit, YSL La Nuit de L'Homme, Armani Code Absolu"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r060", "name": "→ Спортивные акватические мужские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"summerMasculineFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"sport"}
+      ],
+      "action": {"factName":"recommendation","value":"Спортивные акватические: Acqua di Gio Profumo, Davidoff Cool Water, Boss Bottled Sport"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r061", "name": "→ Романтические цветочные женские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"feminineFloralMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"romantic"}
+      ],
+      "action": {"factName":"recommendation","value":"Романтические цветочные: Chanel Chance Eau Tendre, YSL Mon Paris, Gucci Bloom"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r062", "name": "→ Офисные цветочные женские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"feminineFloralMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"office"}
+      ],
+      "action": {"factName":"recommendation","value":"Офисные цветочные женские: Carolina Herrera Good Girl, Dolce&Gabbana The One, Hugo Boss Ma Vie"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r063", "name": "→ Классические цветочные зрелые женские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"classicFloralMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"ageGroup","operator":"eq","value":"mature"}
+      ],
+      "action": {"factName":"recommendation","value":"Классические женские: Chanel N°19, Guerlain Mitsouko, Dior Diorissimo"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r064", "name": "→ Зимние восточные женские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"winterOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Зимние восточные женские: Thierry Mugler Angel, Tom Ford Velvet Orchid, Dior Hypnotic Poison"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r065", "name": "→ Зимние восточные мужские", "priority": 80, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"winterOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Зимние восточные мужские: Paco Rabanne 1 Million, YSL L'Homme Libre, Azzaro Pour Homme"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r066", "name": "→ Лёгкие цветочно-свежие летние", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"floralFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"summerProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Лёгкие цветочно-свежие летние: Marc Jacobs Daisy, Dolce&Gabbana Light Blue, Lacoste Pour Femme"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r067", "name": "→ Цитрусовые мужские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"citrusFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Цитрусовые мужские: Hermès Terre d'Hermès, Acqua di Parma Colonia, Bvlgari Eau Parfumée"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r068", "name": "→ Цитрусовые женские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"citrusFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Цитрусовые женские: Dolce&Gabbana Light Blue, Clinique Happy, Guerlain Mon Guerlain"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r069", "name": "→ Акватические мужские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"aquaticFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Акватические мужские: Acqua di Gio, Issey Miyake L'Eau d'Issey Pour Homme, Davidoff Cool Water"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r070", "name": "→ Акватические женские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"aquaticFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Акватические женские: Davidoff Cool Water Woman, Lacoste Eau de Lacoste, Escada Ocean Lounge"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r071", "name": "→ Зелёные свежие унисекс", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"greenFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"unisexProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Зелёные свежие унисекс: Hermès Un Jardin sur le Nil, Gucci Envy, Chanel Cristalle"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r072", "name": "→ Кожано-древесные мужские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"leatherWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Кожано-древесные мужские: Dior Fahrenheit, Tom Ford Tuscan Leather, Parfums de Marly Herod"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r073", "name": "→ Кожано-древесные женские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"leatherWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Кожано-древесные женские: Gucci Guilty, Tom Ford Black Orchid, Givenchy L'Interdit"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r074", "name": "→ Шипровые женские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"chypreMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Шипровые женские (Chypre): Guerlain Mitsouko, Rochas Femme, Lalique Amethyst"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r075", "name": "→ Шипровые мужские", "priority": 60, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"chypreMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Шипровые мужские (Chypre): Creed Green Irish Tweed, Armani Acqua di Giò Profumo, Dior Fahrenheit"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r076", "name": "→ Древесно-восточные мужские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"woodyOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Древесно-восточные мужские: Dior Sauvage Elixir, Terre d'Hermès Parfum, Parfums de Marly Layton"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r077", "name": "→ Древесно-восточные женские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"woodyOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Древесно-восточные женские: YSL Libre, Guerlain Mon Guerlain, Cacharel Amor Amor"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r078", "name": "→ Цветочно-восточные женские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"floralOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Цветочно-восточные женские: YSL Mon Paris, Givenchy Dahlia Divin, Versace Dylan Blue Pour Femme"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r079", "name": "→ Сладкие цветочные молодёжные женские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"sweetFloralMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"},
+        {"id":"c3","factName":"ageGroup","operator":"eq","value":"young"}
+      ],
+      "action": {"factName":"recommendation","value":"Сладкие цветочные молодёжные: Nina Ricci Nina, Lanvin Éclat d'Arpège, Escada Candy Love"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r080", "name": "→ Сладкие цветочные женские средний возраст", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"sweetFloralMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"},
+        {"id":"c3","factName":"ageGroup","operator":"eq","value":"middle"}
+      ],
+      "action": {"factName":"recommendation","value":"Сладкие цветочные женские: Gucci Bloom, Carolina Herrera Good Girl, Dolce&Gabbana The One"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r081", "name": "→ Деликатные свежие повседневные", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"delicateFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"daily"}
+      ],
+      "action": {"factName":"recommendation","value":"Лёгкие свежие на каждый день: Hermès Eau des Merveilles, Cacharel Anaïs Anaïs, Calvin Klein CK One"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r082", "name": "→ Насыщенные вечерние древесные", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"boldWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"evening"}
+      ],
+      "action": {"factName":"recommendation","value":"Насыщенные вечерние древесные: Bleu de Chanel Parfum, Dior Sauvage Parfum, Tom Ford Grey Vetiver"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r083", "name": "→ Мощные древесные мужские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"boldWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Мощные древесные мужские: Tom Ford Oud Wood, Parfums de Marly Layton, Roja Dove Enigma"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r084", "name": "→ Зимние сладкие женские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"winterSweetMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Зимние сладкие женские: YSL Black Opium, Lancôme La Nuit Trésor, Thierry Mugler Alien"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r085", "name": "→ Зимние сладкие мужские", "priority": 50, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"winterSweetMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Зимние сладкие мужские: Dior Homme Intense, Thierry Mugler A*Men, Paco Rabanne 1 Million Lucky"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r086", "name": "→ Летние свежие женские", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"summerFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Летние свежие женские: Dolce&Gabbana Light Blue, Escada Turquoise Summer, Lacoste Pour Femme Intense"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r087", "name": "→ Летние свежие унисекс", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"summerFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"unisexProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Летние унисекс: Byredo Gypsy Water, Maison Margiela Replica Beach Walk, Calvin Klein CK One"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r088", "name": "→ Стойкие восточные женские", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"longLastingOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"feminineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Стойкие восточные женские: Tom Ford Black Orchid, Amouage Fate Woman, Guerlain Samsara"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r089", "name": "→ Стойкие восточные мужские", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"longLastingOrientalMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"masculineProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Стойкие восточные мужские: Dior Sauvage Elixir, Armani Stronger With You Intensely, Paco Rabanne 1 Million Parfum"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r090", "name": "→ Современные свежие молодёжные", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"modernFreshMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"ageGroup","operator":"eq","value":"young"}
+      ],
+      "action": {"factName":"recommendation","value":"Современные свежие молодёжные: Calvin Klein CK Free, Lacoste L.12.12 Blanc, Bvlgari Aqva pour Homme"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r091", "name": "→ Офисные древесные мужские", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"office"}
+      ],
+      "action": {"factName":"recommendation","value":"Офисные древесные мужские: Bleu de Chanel EDT, Armani Code EDT, Hugo Boss The Scent"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r092", "name": "→ Повседневные древесные мужские", "priority": 40, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineWoodyMatch","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"occasion","operator":"eq","value":"daily"}
+      ],
+      "action": {"factName":"recommendation","value":"Повседневные древесные мужские: Dior Sauvage EDT, Paco Rabanne Invictus, Hugo Boss Bottled"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r093", "name": "→ Свежие мужские (общий)", "priority": 30, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"freshProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Свежие мужские ароматы: Acqua di Gio, Bleu de Chanel, Dior Sauvage"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r094", "name": "→ Цветочные женские (общий)", "priority": 30, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"feminineProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"floralProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Цветочные женские ароматы: Chanel Chance Eau Tendre, Marc Jacobs Daisy, Dior Miss Dior"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r095", "name": "→ Унисекс древесные (общий)", "priority": 30, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"unisexProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"woodyProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Унисекс древесные: Le Labo Santal 33, Maison Margiela Replica, Byredo Bal d'Afrique"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r096", "name": "→ Сладкие женские (общий)", "priority": 30, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"feminineProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"sweetProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Сладкие женские: YSL Black Opium, Lancôme La Vie est Belle, Givenchy Irresistible"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r097", "name": "→ Восточные мужские (общий)", "priority": 30, "enabled": true, "conditionLogic": "AND",
+      "conditions": [
+        {"id":"c1","factName":"masculineProfile","operator":"eq","value":"yes"},
+        {"id":"c2","factName":"orientalProfile","operator":"eq","value":"yes"}
+      ],
+      "action": {"factName":"recommendation","value":"Восточные мужские: YSL La Nuit de L'Homme, Dior Homme Intense, Paco Rabanne 1 Million"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r098", "name": "→ Женские (запасной)", "priority": 10, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"feminineProfile","operator":"eq","value":"yes"}],
+      "action": {"factName":"recommendation","value":"Женские ароматы широкого профиля: Chanel Coco Mademoiselle, Lancôme La Vie est Belle, Dior J'adore"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r099", "name": "→ Мужские (запасной)", "priority": 10, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"masculineProfile","operator":"eq","value":"yes"}],
+      "action": {"factName":"recommendation","value":"Мужские ароматы широкого профиля: Dior Sauvage, Bleu de Chanel, Armani Acqua di Gio"}, "tags": ["tier3","conclusion"]
+    },
+    {
+      "id": "r100", "name": "→ Свежие (запасной)", "priority": 10, "enabled": true, "conditionLogic": "AND",
+      "conditions": [{"id":"c1","factName":"freshProfile","operator":"eq","value":"yes"}],
+      "action": {"factName":"recommendation","value":"Свежие ароматы: Davidoff Cool Water, Acqua di Gio, Marc Jacobs Daisy"}, "tags": ["tier3","conclusion"]
+    }
+  ]
+}
