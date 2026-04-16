@@ -65,12 +65,48 @@ export interface TraceEntry {
   iteration: number;
 }
 
+/** Рекурсивное объяснение вывода одного факта (МИВАР-объяснимость) */
+export interface ExplainNode {
+  factName: string;
+  value: string;
+  /** 'user' — задан пользователем, 'rule' — выведен правилом */
+  source: 'user' | 'rule';
+  rule?: {
+    ruleId: string;
+    ruleName: string;
+    /** Рекурсивно: из каких фактов сработало правило */
+    fromFacts: ExplainNode[];
+  };
+}
+
 export interface ConsultationResult {
   knownFacts: Record<string, string>;
   firedRuleIds: string[];
   trace: TraceEntry[];
   conclusions: Array<{ factName: string; value: string }>;
   iterations: number;
+  /** Объяснения для каждого целевого факта */
+  explanations: ExplainNode[];
+}
+
+// ─── МИВАР двудольный граф ────────────────────────────
+
+export type MivarNodeKind = 'fact-input' | 'fact-derived' | 'fact-goal' | 'rule';
+
+export interface MivarGraphNode {
+  id: string;
+  kind: MivarNodeKind;
+  label: string;
+  /** Оригинальный объект Rule или Fact */
+  meta?: Rule | Fact;
+}
+
+export interface MivarGraphEdge {
+  id: string;
+  source: string;
+  target: string;
+  /** condition: факт→правило, action: правило→факт */
+  role: 'condition' | 'action';
 }
 
 export const OPERATOR_LABELS: Record<OperatorType, string> = {

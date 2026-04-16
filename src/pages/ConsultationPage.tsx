@@ -1,9 +1,51 @@
 import { useState, useCallback } from 'react';
-import { ChevronRight, RotateCcw, CheckCircle, Info, ChevronDown } from 'lucide-react';
+import { ChevronRight, RotateCcw, CheckCircle, Info, ChevronDown, GitBranch } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { InferenceEngine } from '../engine/InferenceEngine';
-import type { ConsultationResult } from '../types';
+import type { ConsultationResult, ExplainNode } from '../types';
 import clsx from 'clsx';
+
+// ─── Компонент объяснения вывода (МИВАР) ──────────────
+
+function ExplainTree({ node, depth = 0 }: { node: ExplainNode; depth?: number }) {
+  const [open, setOpen] = useState(depth < 2);
+  const hasChildren = node.source === 'rule' && (node.rule?.fromFacts.length ?? 0) > 0;
+
+  return (
+    <div className={clsx('text-xs', depth > 0 && 'ml-4 border-l border-gray-200 pl-3')}>
+      <div className="flex items-start gap-1.5 py-0.5">
+        {hasChildren && (
+          <button
+            onClick={() => setOpen(!open)}
+            className="mt-0.5 flex-shrink-0 text-gray-400 hover:text-gray-600"
+          >
+            <ChevronDown size={11} className={clsx('transition-transform', open && 'rotate-180')} />
+          </button>
+        )}
+        {!hasChildren && <span className="w-3 flex-shrink-0" />}
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {node.source === 'user' ? (
+            <span className="inline-flex items-center gap-1 bg-blue-100 text-blue-700 rounded px-1.5 py-0.5 font-medium">
+              👤 {node.factName} = {node.value}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 bg-violet-100 text-violet-700 rounded px-1.5 py-0.5 font-medium">
+              ⚙️ {node.factName} = {node.value}
+            </span>
+          )}
+          {node.rule && (
+            <span className="text-gray-400 italic">← {node.rule.ruleName}</span>
+          )}
+        </div>
+      </div>
+
+      {hasChildren && open && node.rule?.fromFacts.map((child, i) => (
+        <ExplainTree key={`${child.factName}-${i}`} node={child} depth={depth + 1} />
+      ))}
+    </div>
+  );
+}
 
 type Phase = 'intro' | 'questioning' | 'done';
 
@@ -197,6 +239,29 @@ export function ConsultationPage() {
             </table>
           </div>
         </div>
+
+        {/* Объяснения (МИВАР) */}
+        {result.explanations.length > 0 && (
+          <div>
+            <h3 className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1.5">
+              <GitBranch size={14} className="text-violet-500" />
+              Цепочки вывода
+            </h3>
+            <div className="space-y-2">
+              {result.explanations.map((exp) => {
+                const factDef = kb.facts.find((f) => f.name === exp.factName);
+                return (
+                  <div key={exp.factName} className="border border-violet-200 bg-violet-50/40 rounded-xl p-4">
+                    <p className="text-xs font-semibold text-violet-700 mb-2">
+                      Почему <span className="font-mono">{factDef?.displayName ?? exp.factName}</span> = «{exp.value}»?
+                    </p>
+                    <ExplainTree node={exp} />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         {/* Trace */}
         <div>

@@ -1,10 +1,19 @@
 import type { KnowledgeBase } from '../types';
 
+// ─── Публичные типы ────────────────────────────────────
+
+export type GraphNodeKind = 'fact-input' | 'fact-derived' | 'fact-goal' | 'rule';
+
 export interface GraphNode {
   id: string;
+  kind: GraphNodeKind;
   label: string;
-  factName: string;
-  kind: 'input' | 'derived' | 'goal';
+  /** Только для rule-узлов */
+  ruleId?: string;
+  priority?: number;
+  tags?: string[];
+  /** Только для fact-узлов */
+  factName?: string;
   col: number;
   row: number;
 }
@@ -13,13 +22,25 @@ export interface GraphEdge {
   id: string;
   source: string;
   target: string;
+  /** condition: факт → правило | action: правило → факт */
+  role: 'condition' | 'action';
   ruleId: string;
   ruleName: string;
   priority: number;
   tags: string[];
 }
 
-/** Build tiered layout from KB facts + rules. */
+// ─── Построение двудольного МИВАР-графа ───────────────
+
+/**
+ * Строит двудольный граф:
+ *   fact-узлы  ←→  rule-узлы
+ *
+ * Каждое правило становится отдельным узлом.
+ * Рёбра: factNode → ruleNode (условие) и ruleNode → factNode (результат).
+ *
+ * filterTags: если задан — показывать только правила с этими тегами.
+ */
 export function buildGraph(
   kb: KnowledgeBase,
   filterTags: string[],
@@ -30,95 +51,153 @@ export function buildGraph(
       )
     : kb.rules.filter((r) => r.enabled);
 
-  // Collect which fact names actually appear in the selected rules
+  // Собираем имена фактов, задействованных в выбранных правилах
   const usedFactNames = new Set<string>();
   for (const rule of activeRules) {
     usedFactNames.add(rule.action.factName);
     for (const c of rule.conditions) usedFactNames.add(c.factName);
   }
 
-  // Always include goal facts and input facts that appear in rules
   const factsToShow = kb.facts.filter(
     (f) => f.isGoal || f.isInput || usedFactNames.has(f.name),
   );
 
-  // Build adjacency: factName → set of factNames it feeds into
-  const feedsInto = new Map<string, Set<string>>();
-  for (const rule of activeRules) {
-    for (const c of rule.conditions) {
-      if (!feedsInto.has(c.factName)) feedsInto.set(c.factName, new Set());
-      feedsInto.get(c.factName)!.add(rule.action.factName);
-    }
-  }
+  // ── Вычисляем колонки (col) через BFS ──────────────
 
-  // Compute column (depth) via BFS from inputs
-  const colMap = new Map<string, number>();
-
-  // Seed inputs at col 0
+  // Стартовая колонка для входных фактов
+  const factCol = new Map<string, number>();
   for (const f of factsToShow) {
-    if (f.isInput) colMap.set(f.name, 0);
+    if (f.isInput) factCol.set(f.name, 0);
   }
 
-  // BFS to assign columns
+  // Итерируем, пока меняются значения
   let changed = true;
   while (changed) {
     changed = false;
     for (const rule of activeRules) {
-      const maxCondCol = Math.max(
+      const maxCond = Math.max(
         0,
-        ...rule.conditions.map((c) => colMap.get(c.factName) ?? 0),
+        ...rule.conditions.map((c) => factCol.get(c.factName) ?? 0),
       );
-      const targetCol = maxCondCol + 1;
-      const current = colMap.get(rule.action.factName) ?? -1;
-      if (targetCol > current) {
-        colMap.set(rule.action.factName, targetCol);
+      // Rule-узел — между условиями и результатом
+      const ruleCol = maxCond + 1;
+      // Fact-результат — правее rule
+      const resultCol = ruleCol + 1;
+
+      const curResult = factCol.get(rule.action.factName) ?? -1;
+      if (resultCol > curResult) {
+        factCol.set(rule.action.factName, resultCol);
         changed = true;
       }
     }
   }
 
-  // Goal facts go to the rightmost column
-  const maxCol = Math.max(0, ...Array.from(colMap.values()));
+  // Целевые факты — в последнюю колонку
+  const maxFactCol = Math.max(0, ...Array.from(factCol.values()));
   for (const f of factsToShow) {
-    if (f.isGoal) colMap.set(f.name, maxCol + 1);
+    if (f.isGoal) factCol.set(f.name, maxFactCol + 1);
   }
 
-  // Group by column and assign rows
-  const colGroups = new Map<number, string[]>();
-  for (const f of factsToShow) {
-    const col = colMap.get(f.name) ?? 0;
-    if (!colGroups.has(col)) colGroups.set(col, []);
-    colGroups.get(col)!.push(f.name);
+  // Rule-колонки: (maxCond + 1), чётные; fact-колонки нечётные
+  // Пересчитываем rule-col теперь, когда fact-col зафиксированы
+  const ruleColMap = new Map<string, number>();
+  for (const rule of activeRules) {
+    const maxCond = Math.max(
+      0,
+      ...rule.conditions.map((c) => factCol.get(c.factName) ?? 0),
+    );
+    ruleColMap.set(rule.id, maxCond + 1);
   }
+
+  // ── Расставляем строки (row) внутри каждой колонки ─
+
+  // Для fact-узлов
+  const factColGroups = new Map<number, string[]>();
+  for (const f of factsToShow) {
+    const col = factCol.get(f.name) ?? 0;
+    if (!factColGroups.has(col)) factColGroups.set(col, []);
+    factColGroups.get(col)!.push(f.name);
+  }
+
+  // Для rule-узлов
+  const ruleColGroups = new Map<number, string[]>();
+  for (const rule of activeRules) {
+    const col = ruleColMap.get(rule.id) ?? 1;
+    if (!ruleColGroups.has(col)) ruleColGroups.set(col, []);
+    ruleColGroups.get(col)!.push(rule.id);
+  }
+
+  // ── Собираем финальные узлы ─────────────────────────
 
   const nodes: GraphNode[] = [];
+
+  // Fact-узлы
   for (const f of factsToShow) {
-    const col = colMap.get(f.name) ?? 0;
-    const group = colGroups.get(col) ?? [];
+    const col = factCol.get(f.name) ?? 0;
+    const group = factColGroups.get(col) ?? [];
     const row = group.indexOf(f.name);
     nodes.push({
-      id: f.name,
+      id: `fact:${f.name}`,
+      kind: f.isGoal ? 'fact-goal' : f.isInput ? 'fact-input' : 'fact-derived',
       label: f.displayName,
       factName: f.name,
-      kind: f.isGoal ? 'goal' : f.isInput ? 'input' : 'derived',
-      col,
+      col: col * 2,       // ×2, чтобы rule-узлы вставлялись на нечётные позиции
       row,
     });
   }
 
-  // Edges
-  const edgeSeen = new Set<string>();
+  // Rule-узлы
+  for (const rule of activeRules) {
+    const col = ruleColMap.get(rule.id) ?? 1;
+    const group = ruleColGroups.get(col) ?? [];
+    const row = group.indexOf(rule.id);
+    nodes.push({
+      id: `rule:${rule.id}`,
+      kind: 'rule',
+      label: rule.name,
+      ruleId: rule.id,
+      priority: rule.priority,
+      tags: rule.tags,
+      col: col * 2 - 1,   // нечётные колонки — между факт-колонками
+      row,
+    });
+  }
+
+  // ── Рёбра ───────────────────────────────────────────
+
   const edges: GraphEdge[] = [];
+  const seen = new Set<string>();
 
   for (const rule of activeRules) {
-    for (const c of rule.conditions) {
-      const edgeId = `${c.factName}→${rule.action.factName}__${rule.id}`;
-      if (edgeSeen.has(edgeId)) continue;
-      edgeSeen.add(edgeId);
+    const ruleNodeId = `rule:${rule.id}`;
+
+    // Условия: factNode → ruleNode
+    for (const cond of rule.conditions) {
+      const id = `${cond.factName}→${rule.id}`;
+      if (!seen.has(id)) {
+        seen.add(id);
+        edges.push({
+          id,
+          source: `fact:${cond.factName}`,
+          target: ruleNodeId,
+          role: 'condition',
+          ruleId: rule.id,
+          ruleName: rule.name,
+          priority: rule.priority,
+          tags: rule.tags ?? [],
+        });
+      }
+    }
+
+    // Результат: ruleNode → factNode
+    const id = `${rule.id}→${rule.action.factName}`;
+    if (!seen.has(id)) {
+      seen.add(id);
       edges.push({
-        id: edgeId,
-        source: c.factName,
-        target: rule.action.factName,
+        id,
+        source: ruleNodeId,
+        target: `fact:${rule.action.factName}`,
+        role: 'action',
         ruleId: rule.id,
         ruleName: rule.name,
         priority: rule.priority,

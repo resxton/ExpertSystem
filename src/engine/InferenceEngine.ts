@@ -4,6 +4,8 @@ import type {
   TraceEntry,
   ConsultationResult,
   Question,
+  Fact,
+  ExplainNode,
 } from '../types';
 
 export class InferenceEngine {
@@ -17,6 +19,10 @@ export class InferenceEngine {
       .filter((r) => r.enabled)
       .sort((a, b) => b.priority - a.priority);
   }
+
+  // ─────────────────────────────────────────────────────
+  // Прямой вывод (forward chaining)
+  // ─────────────────────────────────────────────────────
 
   run(initialFacts: Record<string, string>): ConsultationResult {
     const facts = new Map<string, string>(Object.entries(initialFacts));
@@ -52,16 +58,119 @@ export class InferenceEngine {
       .filter((gf) => facts.has(gf))
       .map((gf) => ({ factName: gf, value: facts.get(gf)! }));
 
+    // Строим объяснения для каждого целевого факта
+    const explanations = conclusions.map(({ factName }) =>
+      this.explain(factName, trace, initialFacts),
+    );
+
     return {
       knownFacts: Object.fromEntries(facts),
       firedRuleIds,
       trace,
       conclusions,
       iterations: iteration,
+      explanations,
     };
   }
 
-  /** Returns next unanswered question sorted by relevance */
+  // ─────────────────────────────────────────────────────
+  // МИВАР: объяснение вывода факта
+  // ─────────────────────────────────────────────────────
+
+  /**
+   * Рекурсивно строит дерево объяснения для factName.
+   * userFacts — то, что задал пользователь (не выведено правилами).
+   * Защита от циклов: visitedFacts предотвращает бесконечную рекурсию.
+   */
+  explain(
+    factName: string,
+    trace: TraceEntry[],
+    userFacts: Record<string, string>,
+    visitedFacts: Set<string> = new Set(),
+  ): ExplainNode {
+    // Защита от цикла
+    if (visitedFacts.has(factName)) {
+      return { factName, value: userFacts[factName] ?? '?', source: 'user' };
+    }
+    visitedFacts.add(factName);
+
+    // Факт задан пользователем
+    if (factName in userFacts) {
+      return { factName, value: userFacts[factName], source: 'user' };
+    }
+
+    // Найти последнее правило, породившее этот факт
+    const entry = [...trace].reverse().find((e) => e.derivedFactName === factName);
+    if (!entry) {
+      return { factName, value: '?', source: 'user' };
+    }
+
+    const rule = this.rules.find((r) => r.id === entry.ruleId);
+    if (!rule) {
+      return { factName, value: entry.derivedValue, source: 'rule' };
+    }
+
+    const fromFacts = rule.conditions.map((c) =>
+      this.explain(c.factName, trace, userFacts, new Set(visitedFacts)),
+    );
+
+    return {
+      factName,
+      value: entry.derivedValue,
+      source: 'rule',
+      rule: {
+        ruleId: rule.id,
+        ruleName: rule.name,
+        fromFacts,
+      },
+    };
+  }
+
+  // ─────────────────────────────────────────────────────
+  // МИВАР: обратный анализ — какие входные факты нужны для цели
+  // ─────────────────────────────────────────────────────
+
+  /**
+   * Обходит граф правил в обратном направлении от goalFactName.
+   * Возвращает имена входных фактов, от которых транзитивно зависит цель.
+   * allFacts нужен, чтобы понять, какие факты являются входными.
+   */
+  requiredInputFacts(goalFactName: string, allFacts: Fact[]): string[] {
+    const inputFactNames = new Set(
+      allFacts.filter((f) => f.isInput).map((f) => f.name),
+    );
+    const needed = new Set<string>();
+    const visited = new Set<string>();
+
+    const traverse = (factName: string) => {
+      if (visited.has(factName)) return;
+      visited.add(factName);
+
+      if (inputFactNames.has(factName)) {
+        needed.add(factName);
+        return;
+      }
+
+      // Правила, которые ПОРОЖДАЮТ этот факт
+      const producers = this.activeRules.filter(
+        (r) => r.action.factName === factName,
+      );
+      for (const rule of producers) {
+        for (const cond of rule.conditions) {
+          traverse(cond.factName);
+        }
+      }
+    };
+
+    traverse(goalFactName);
+    return Array.from(needed);
+  }
+
+  // ─────────────────────────────────────────────────────
+  // Умный выбор следующего вопроса
+  // ─────────────────────────────────────────────────────
+
+  /** Возвращает следующий вопрос, отсортированный по релевантности */
   getNextQuestion(
     questions: Question[],
     currentFacts: Record<string, string>,
@@ -99,6 +208,10 @@ export class InferenceEngine {
     return unanswered[0] ?? null;
   }
 
+  // ─────────────────────────────────────────────────────
+  // Внутренние методы оценки условий
+  // ─────────────────────────────────────────────────────
+
   private evaluateConditions(rule: Rule, facts: Map<string, string>): boolean {
     if (rule.conditions.length === 0) return false;
     const results = rule.conditions.map((c) => this.evaluateCondition(c, facts));
@@ -110,29 +223,21 @@ export class InferenceEngine {
   private evaluateCondition(cond: Condition, facts: Map<string, string>): boolean {
     const factValue = facts.get(cond.factName);
 
-    // Unknown fact: only 'neq' can be satisfied (open-world assumption)
+    // Неизвестный факт: только 'neq' выполнимо (открытый мир)
     if (factValue === undefined) {
       return cond.operator === 'neq';
     }
 
     const cv = cond.value;
     switch (cond.operator) {
-      case 'eq':
-        return factValue === cv;
-      case 'neq':
-        return factValue !== cv;
-      case 'gt':
-        return parseFloat(factValue) > parseFloat(cv);
-      case 'lt':
-        return parseFloat(factValue) < parseFloat(cv);
-      case 'gte':
-        return parseFloat(factValue) >= parseFloat(cv);
-      case 'lte':
-        return parseFloat(factValue) <= parseFloat(cv);
-      case 'contains':
-        return factValue.toLowerCase().includes(cv.toLowerCase());
-      default:
-        return false;
+      case 'eq':       return factValue === cv;
+      case 'neq':      return factValue !== cv;
+      case 'gt':       return parseFloat(factValue) > parseFloat(cv);
+      case 'lt':       return parseFloat(factValue) < parseFloat(cv);
+      case 'gte':      return parseFloat(factValue) >= parseFloat(cv);
+      case 'lte':      return parseFloat(factValue) <= parseFloat(cv);
+      case 'contains': return factValue.toLowerCase().includes(cv.toLowerCase());
+      default:         return false;
     }
   }
 }
